@@ -59,8 +59,8 @@ def init():
         theme="dark_blue.xml",
         invert_secondary=False,
         extra=extra,
-        css_file=os.path.join(utils.install_root(), "./theme/custom.css"),
     )
+    app.setStyleSheet(app.styleSheet() + utils.custom_stylesheet())
     _logger.info(f"Starting up... Install root: {utils.install_root()}")
     app.exec()
 

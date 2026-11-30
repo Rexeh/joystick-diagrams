@@ -1,5 +1,4 @@
 import logging
-import os
 
 import qtawesome as qta
 from PySide6.QtCore import QCoreApplication, QSize, Qt, QUrl
@@ -376,13 +375,6 @@ class MainWindow(QMainWindow, main_window.Ui_MainWindow):
         else:
             badge.hide()
             btn.setToolTip("Setup")
-
-    def set_style(self):
-        stylesheet = self.app.styleSheet()
-        theme_path = os.path.join(os.getcwd(), "joystick_diagrams/theme/custom.css")
-
-        with open(theme_path) as file:
-            self.app.setStyleSheet(stylesheet + file.read().format(**os.environ))
 
     def disable_additional_menus(self):
         for x in self.additional_menus:

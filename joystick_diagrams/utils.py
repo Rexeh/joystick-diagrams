@@ -72,7 +72,7 @@ def check_path_readable(path: Path) -> bool:
     """
     try:
         if path.is_file():
-            with open(path, "r"):
+            with open(path, "rb"):
                 pass
         elif path.is_dir():
             list(path.iterdir())
@@ -119,3 +119,11 @@ def install_root() -> str:
         if getattr(sys, "frozen", False)
         else os.path.dirname(__package__ or "")
     )
+
+
+def custom_stylesheet() -> str:
+    """Returns the app's custom.css, always decoded as UTF-8 regardless of system locale"""
+    css_path = Path(install_root(), "theme", "custom.css")
+    if not css_path.exists():
+        return ""
+    return css_path.read_text(encoding="utf-8").format(**os.environ)

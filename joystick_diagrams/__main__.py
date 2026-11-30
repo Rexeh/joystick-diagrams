@@ -36,6 +36,7 @@ logging.basicConfig(
             mode="a",
             maxBytes=5 * 1000000,
             backupCount=1,
+            encoding="utf-8",
         ),
     ],
 )
